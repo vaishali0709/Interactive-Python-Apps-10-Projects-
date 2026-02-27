@@ -1,0 +1,30 @@
+#10: Chatbot using Rule-Based Logic.
+
+A desktop conversational agent built entirely on strict Python rule-based logic (`if/elif/else` keyword matching). This project simulates the architecture of early Natural Language Processing (NLP) systems and customer support bots, serving as a foundational stepping stone before moving into Machine Learning and Large Language Models.
+
+## The Concept
+Before modern AI and Large Language Models, chatbots didn't actually "think." They didn't use machine learning. Instead, they relied on a massive tree of strict rules written by the developer. This project mimics that exact early architecture. 
+
+
+
+The bot takes the user's sentence, forces it all into lowercase letters (to make searching easier), and then hunts for specific keywords. If it finds the word "time", it triggers the time function. If it finds "hello", it triggers a greeting. 
+
+To make this feel like a real messaging app (like WhatsApp or Slack), I used a Tkinter `Text` widget for the chat history. But there is a trick to making it work correctly: the chat history must be locked so the user can't type directly into it, unlocked for a split second when the bot sends a message, and then instantly locked again.
+
+## How I Executed It
+The "brain" of the bot is a strict `if/elif/else` decision tree. To make the keyword hunting reliable, I sanitize the user's input by forcing the entire string into `.lower()` case, eliminating capitalization issues. I then use Python's `in` operator to scan the string for specific triggers. 
+
+The UI required careful state management because I needed a chat history box that the user couldn't accidentally delete or alter. I solved this by programmatically toggling the Tkinter widget between `tk.NORMAL` and `tk.DISABLED`—unlocking it for just a fraction of a second to inject the user's text and the bot's generated reply, auto-scrolling to the bottom, and instantly locking it again.
+
+## Features
+- **Keyword Extraction:** Sanitizes user input (lowercasing and stripping) and utilizes Python's `in` operator to trigger context-specific responses from the logic tree.
+- **Dynamic State Management:** The chat history window dynamically toggles between `tk.NORMAL` and `tk.DISABLED` states to securely inject new messages without allowing user tampering.
+- **Auto-Scrolling:** Automatically calculates the height of the `Text` widget and forces the view to `.see(tk.END)` upon new message generation so the newest chats are always visible.
+- **Keyboard Binding:** Allows for seamless, rapid communication by binding the `<Return>` key directly to the send function, bypassing the need for mouse clicks.
+
+## How to Run
+1. Ensure Python 3.x is installed on your machine.
+2. Clone this repository or download the `rule_bot.py` script.
+3. Run the script from your terminal:
+   ```bash
+   python rule_bot.py

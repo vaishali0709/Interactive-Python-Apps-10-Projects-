@@ -1,0 +1,32 @@
+# 💰 Local Expense Tracker & Financial Dashboard
+
+## The Concept
+I built this personal finance tool to handle structured financial data locally. To make it feel like a professional, data-driven application, I moved beyond basic text boxes and integrated a `Treeview` widget—essentially embedding an Excel-style spreadsheet right into the Python app. 
+
+
+When you fill out the form (Amount, Category, Description) and hit 'Add', the application executes a specific pipeline:
+1. Validates that the amount entered is an actual mathematical number.
+2. Grabs today's exact date automatically.
+3. Saves the new transaction as a row in a local `expenses.csv` file.
+4. Instantly refreshes the visual table on the screen to reflect the new data.
+5. Recalculates the running "Total Expenses" aggregation at the bottom.
+
+## How I Executed It
+At its core, this is a local CRUD application designed to highlight core data analysis pipelines: capturing raw user input, enforcing strict data typing, appending to a structured database, and performing live aggregations.
+
+When a user submits an expense, the script forces the money input into a `float` (to ensure the math works properly) and uses the `datetime` module to timestamp it. It then appends this new array to the `expenses.csv` file. 
+
+For the UI, I upgraded to the `ttk.Treeview` widget to render the CSV data as an interactive grid. To ensure the visual state and the database are always perfectly synced, every time a new expense is added, the app instantly clears the table, re-reads the entire CSV, repopulates the grid, and recalculates the total sum on the fly.
+
+## Features
+- **Data Persistence:** Uses an append-only CSV pipeline (`expenses.csv`) to safely store transactional data without overwriting history.
+- **Input Validation:** Enforces float-typing for monetary inputs and utilizes drop-down menus (`ttk.Combobox`) to ensure category consistency and prevent typos.
+- **Live Aggregations:** Automatically parses the CSV on boot and upon new entries to mathematically recalculate and display the running total of all expenses.
+- **Tabular UI:** Leverages the advanced `ttk.Treeview` widget to render a clean, structured, Excel-style data table directly in the application window.
+
+## How to Run
+1. Ensure Python 3.x is installed on your machine.
+2. Clone this repository or download the `expense_tracker.py` script.
+3. Run the script from your terminal:
+   ```bash
+   python expense_tracker.py

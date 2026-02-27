@@ -1,0 +1,12 @@
+Project #3: The Weather App
+
+## The Concept
+A desktop application that lets you type in any city in the world and instantly get the current temperature and weather conditions (like "clear sky" or "light rain"). 
+
+## How I Executed It
+This project was all about learning how to make Python talk to the internet. 
+I used the `requests` library to ping the OpenWeather API. The server sends back the weather data in a massive, messy JSON format. I parsed that JSON into a navigable Python dictionary and dug through the nested folders (e.g., `data["main"]["temp"]`) to extract exactly what I needed. I also added HTTP status code checks (looking for that `200 OK`) and a network exception block so the app fails gracefully if the user's Wi-Fi drops.
+
+## Quick Start
+1. Install requirements: `pip install requests`
+2. Run the file: `python weather_app.py`

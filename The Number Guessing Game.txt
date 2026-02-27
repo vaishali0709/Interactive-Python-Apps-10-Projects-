@@ -1,0 +1,45 @@
+Project #1: The Number Guessing Game.
+
+A lightweight command-line interface (CLI) game that demonstrates foundational Python control flow, memory state management, and user input validation.
+
+## Under the Hood: Logic & Concepts
+
+## The Concept
+This is a classic higher/lower guessing game played directly in the terminal. The computer randomly picks a number between 1 and 100, and you have to guess it. It will give you hints if you are too high or too low until you nail it.
+
+## How I Executed It
+I built this to get a solid grip on Python's control flow and memory state. 
+The core of the game is wrapped in a `while True:` infinite loop so the game keeps asking for input until the user wins. To make it bulletproof, I used a `try/except ValueError` block. This way, if a user accidentally types the word "five" instead of the number "5", the code catches the error and politely asks them to try again, rather than crashing the entire script. The logic itself is a straightforward `if/elif/else` decision tree comparing the user's variable to the computer's randomized variable.
+
+## Quick Start
+1. Ensure Python 3 is installed.
+2. Run the file: `python number_game.py`
+
+We split this into two parts: a Command Line Interface (CLI) version to understand the core logic, and a Graphical User Interface (GUI) version to make it visually interactive.
+
+                                                    
+
+This project includes two versions:
+1. **CLI Version:** Runs directly in the terminal.
+2. **GUI Version:** Features a graphical interface built with `tkinter`.
+
+## ✨ Features
+- Random number generation using Python's `random` library.
+- Input validation to handle non-numeric entries gracefully.
+- Step-by-step feedback ("Too high!" or "Too low!").
+- Attempt tracking.
+
+## 🚀 How to Run
+
+### Prerequisites
+- Python 3.x installed on your machine.
+- No external libraries required (`random` and `tkinter` are built-in).
+
+### Running the CLI Version
+1. Open your terminal or command prompt.
+2. Navigate to the project directory.
+3. Run the script:
+   ```bash
+   python cli_guessing_game.py
+
+

@@ -1,0 +1,30 @@
+Project #6: Calculator with Voice Input.
+
+The Concept
+A fully functional graphical calculator that accepts standard button inputs as well as spoken mathematical equations. Built to demonstrate audio data capture, unstructured text parsing (cleaning spoken words into strict math operators), and dynamic GUI grid creation.
+
+When you click it and say something like "five times four," the program needs to:
+Capture the audio from your microphone.Send that audio to Google's free Speech-to-Text engine.
+Receive a text string back ("five times four").
+
+Clean the data: Translate English words into math operators (e.g., "times" becomes *, "plus" becomes +).
+
+Calculate the result and display it.
+
+## How I Executed It
+This was a dive into capturing unstructured data. I used `SpeechRecognition` to open the local microphone and send the audio payload to Google's speech-to-text engine. 
+Because the AI returns natural English words, I had to build a data-cleaning pipeline. I chained `.replace()` methods together to translate words like "times" or "divided by" into strict Python math operators (`*` and `/`). Once the string was perfectly formatted into a math equation, I fed it into Python's native `eval()` function to calculate the final integer.
+
+To make this work, you will need to install two libraries in your terminal or Jupyter notebook:
+pip install SpeechRecognition pyaudio
+
+## Features
+- **Speech-to-Text:** Uses the `SpeechRecognition` library to capture microphone input and process it via Google's free recognition API.
+- **Data Parsing:** Automatically translates spoken words (e.g., "five multiplied by three") into executable mathematical expressions (`5 * 3`).
+- **Dynamic Grid UI:** The Tkinter interface is built programmatically using a loop and grid layout, making the code highly scalable and clean.
+- **Error Handling:** Protects against invalid math syntax and network/microphone timeouts.
+
+
+## Quick Start
+1. Install requirements: `pip install SpeechRecognition pyaudio`
+2. Run the file: `python voice_calculator.py`

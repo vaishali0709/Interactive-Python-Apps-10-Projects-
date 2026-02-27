@@ -1,0 +1,20 @@
+Project #5: The URL Shortener
+
+
+## The Concept
+A desktop utility where you can paste a massive, cluttered web link, click a button, and get a clean TinyURL back. It automatically copies the new link to your clipboard so you can immediately paste it wherever you need it.
+
+## How I Executed It
+Instead of writing raw API calls manually, I integrated the `pyshorteners` third-party library to do the heavy lifting. I passed the user's URL into the wrapper, extracted the new short link, and then passed that string into the `pyperclip` library. This allows the script to directly interact with the operating system's clipboard. The entire process is wrapped in a global `except Exception as e` block to catch and display exact error messages if the user pastes a dead or invalid link.
+
+## Features
+- **Instant Shortening:** Leverages the TinyURL API to compress links instantly.
+- **One-Click Copy:** Integrated clipboard functionality using `pyperclip` for a seamless user experience.
+- **Error Handling:** Built-in safeguards against invalid URLs and network timeouts.
+- **GUI:** A minimalist, easy-to-use interface built with `tkinter`.
+
+## How to Run
+1. Make sure you have Python installed.
+2. Install the required external libraries:
+   ```bash
+   pip install pyshorteners pyperclip

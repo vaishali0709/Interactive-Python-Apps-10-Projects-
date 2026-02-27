@@ -1,0 +1,12 @@
+Project #2: The To-Do List App.
+
+## The Concept
+A simple, clean graphical daily task manager. You can add tasks, delete them when they are done, and most importantly, it actually remembers your tasks if you close the app and open it again the next day.
+
+## How I Executed It
+The interface is built using `tkinter`, but the real engine here is the local file handling. 
+I wanted the data to persist, so I linked the visual list to a hidden `tasks.txt` file. When the app boots up, it uses `with open("tasks.txt", "r")` to read the saved data and populate the screen. Every time a user adds or deletes a task, the script instantly rewrites the text file from scratch using write (`"w"`) mode. This guarantees that the visual UI and the "database" are always perfectly in sync.
+
+## Quick Start
+1. Ensure Python 3 is installed.
+2. Run the file: `python todo_app.py`

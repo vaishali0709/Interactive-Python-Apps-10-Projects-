@@ -1,0 +1,21 @@
+Project #7: The Quiz App with Score Tracking.
+
+## The Concept
+A multiple-choice quiz application. It loads questions one by one, lets you select an answer using radio buttons, tracks your score, and stops you from skipping questions without answering.
+
+## How I Executed It
+I designed the data architecture to mimic standard JSON payloads. All the questions, options, and answers are stored as a List of Dictionaries. 
+To track the user's progress, I used a global integer variable as an index. When the user clicks "Next", the code compares their selected answer against the dictionary's "answer" key, adds to the score if it matches, and moves the index forward by 1 to load the next dictionary item into the UI. I tied all the Tkinter radio buttons to a single `StringVar()` to ensure they function as an exclusive group.
+
+## Features
+- **Dynamic Data Loading:** Questions and multiple-choice options are stored in a scalable Python data structure, making it incredibly easy to add or remove questions without changing the core logic.
+- **State Tracking:** Utilizes global indexing to track the user's progression through the list of questions and tally their score.
+- **Input Validation:** Prevents the user from skipping questions without selecting an answer.
+- **Radio Button Grouping:** Uses Tkinter `StringVar` to group options, ensuring only one answer can be selected at a time.
+
+## How to Run
+1. Ensure Python 3.x is installed on your machine.
+2. Clone this repository or download the `quiz_app.py` script.
+3. Run the script from your terminal:
+   ```bash
+   python quiz_app.py

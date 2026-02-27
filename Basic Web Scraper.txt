@@ -1,0 +1,17 @@
+Project #8: Basic Web Scraper (News / Jobs).
+
+# 🕸️ Job Board Web Scraper & CSV Exporter
+
+## The Concept
+A tool that automatically goes to a job board website, searches for specific roles (like "Data Analyst"), extracts the job title, company name, and location, and exports that clean data directly into a CSV file.
+
+## How I Executed It
+I used the `requests` library to fetch the raw HTML from the target URL. I then fed that massive wall of code into `BeautifulSoup4` to parse the Document Object Model (DOM). 
+I wrote a `for` loop to hunt down specific `<div>` tags with the class "card-content", stripped away all the ugly HTML tags using `.text.strip()`, and saved the clean strings into a 2D Python list. Finally, I used Python's native `csv` module to automatically format and write that list into a structured `job_results.csv` file, making it instantly ready for data analysis.
+
+
+## How to Run
+1. Ensure Python 3.x is installed.
+2. Install the required scraping libraries:
+   ```bash
+   pip install beautifulsoup4 requests
